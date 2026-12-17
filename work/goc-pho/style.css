@@ -110,3 +110,5 @@
 
 .gp .gp-grid-sec + .rationale { margin-top: 0; border-top: 0; }
 .gp .gp-merch-grid .gp-contain img { object-fit: contain; padding: 8px; }
+.gp .gp-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.gp .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
