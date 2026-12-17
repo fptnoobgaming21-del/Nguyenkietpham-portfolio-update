@@ -1,7 +1,8 @@
 /* Góc Phố case study. Uses the portfolio's two inks for the page itself;
    the festival's own colours appear only inside the work. Scoped to body.gp. */
 .gp { --gp-red:#E84432; --gp-yellow:#F4C52B; --gp-blue:#214E9A; --gp-cream:#FFF2D5; --gp-ink:#222A23; }
-.gp h1 { font-size: clamp(3.2rem, 7.6vw, 6.8rem); }
+.gp h1 { font-size: clamp(3rem, 6.4vw, 5.9rem); text-wrap: balance; }
+.gp h1 em { text-wrap: balance; }
 .gp .gp-hero-art { background: var(--gp-cream); padding: clamp(20px, 3vw, 40px); }
 .gp .gp-hero-art img { margin: 0; }
 .gp .gp-mood .zoom { max-width: none; }
@@ -110,5 +111,12 @@
 
 .gp .gp-grid-sec + .rationale { margin-top: 0; border-top: 0; }
 .gp .gp-merch-grid .gp-contain img { object-fit: contain; padding: 8px; }
-.gp .gp-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.gp .gp-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gp .gp-ctas .btn { min-height: 48px; }
+.gp .gp-live { gap: 10px; }
+.gp .gp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 rgba(255, 79, 167, .55); animation: gpPulse 2.4s ease-out infinite; }
+.gp .gp-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.gp .gp-live:hover .gp-arrow, .gp .gp-live:focus-visible .gp-arrow { transform: translate(2px, -2px); }
+@keyframes gpPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 79, 167, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(255, 79, 167, 0); } }
+@media (prefers-reduced-motion: reduce) { .gp .gp-dot { animation: none; } .gp .gp-arrow { transition: none; } }
 .gp .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
