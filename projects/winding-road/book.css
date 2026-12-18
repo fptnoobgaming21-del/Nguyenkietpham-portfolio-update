@@ -1,0 +1,65 @@
+/* Winding Road flipbook, in the portfolio's paper-and-riso style. Scoped to body.wr. */
+.wr .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wr .wr-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(28px, 4vw, 44px); }
+.wr h1 { font-size: clamp(3rem, 6.6vw, 6rem); text-wrap: balance; }
+.wr .intro { max-width: 40ch; margin-bottom: 20px; }
+.wr .wr-facts { margin: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 8px 28px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.wr .wr-facts dt { font-family: var(--display); font-weight: 650; font-stretch: 92%; font-size: 0.9rem; color: var(--soft); }
+.wr .wr-facts dd { margin: 2px 0 0; font-size: 1rem; }
+
+/* stage */
+.wr .wr-stage { background: var(--sheet); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(20px, 3vw, 32px); }
+.wr .wr-book-wrap { display: flex; justify-content: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.wr .wr-book { position: relative; width: min(100%, 1060px, calc((100svh - 300px) * 1.5454)); aspect-ratio: 17 / 11; perspective: 2600px; transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.wr .wr-sheet { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.wr .wr-sheet.turned { transform: rotateY(-180deg); }
+.wr .wr-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff center / 100% 100% no-repeat; cursor: pointer; border-radius: 0 3px 3px 0;
+  box-shadow: 1px 0 0 #e4e4df; }
+.wr .wr-sheet.vis .wr-face { box-shadow: 1px 1px 0 #e4e4df, 2px 2px 0 #d2d2cc, 3px 3px 0 #bdbdb6, 0 18px 34px rgba(24, 32, 99, .14); }
+.wr .wr-face.back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+.wr .wr-sheet.vis .wr-face.back { box-shadow: -1px 1px 0 #e4e4df, -2px 2px 0 #d2d2cc, -3px 3px 0 #bdbdb6, 0 18px 34px rgba(24, 32, 99, .14); }
+.wr .wr-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.2), transparent 6%, rgba(255,255,255,.06) 12%, transparent 30%); }
+.wr .wr-face.back::after { transform: scaleX(-1); }
+.wr .wr-face:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+
+.wr .wr-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 3vw, 32px); }
+.wr .wr-nav { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.wr .wr-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wr .wr-nav:hover { background: var(--ink); }
+.wr .wr-nav:disabled { opacity: .3; cursor: default; background: var(--blue); }
+.wr .wr-nav:focus-visible, .wr .wr-select:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.wr .wr-select { font-family: var(--display); font-weight: 650; font-stretch: 92%; font-size: 1rem; color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 999px; padding: 11px 36px 11px 18px; min-height: 46px; cursor: pointer;
+  appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.wr .wr-select:hover { border-color: var(--ink); }
+.wr .wr-zoom { min-height: 46px; margin-left: 6px; }
+.wr .wr-hint { max-width: none; text-align: center; color: var(--soft); font-size: 0.95rem; margin: 12px 0 0; }
+
+/* thumbnails */
+.wr .wr-pages { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(40px, 5vw, 64px); border-top: 2px solid var(--ink); }
+.wr .wr-thumbs { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(10px, 1.4vw, 18px); counter-reset: pg; }
+.wr .wr-thumbs button { all: unset; display: block; width: 100%; cursor: pointer; }
+.wr .wr-thumbs img { width: 100%; aspect-ratio: 850 / 1100; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--rule); transition: transform .2s ease; }
+.wr .wr-thumbs button:hover img { transform: translateY(-3px); }
+.wr .wr-thumbs button:focus-visible img { outline: 3px solid var(--pink); outline-offset: 3px; }
+.wr .wr-thumbs span { display: block; font-family: var(--display); font-weight: 650; font-stretch: 92%; font-size: 0.85rem; color: var(--soft); margin-top: 6px; }
+
+/* dialog */
+.wr #wrDlg { border: 0; padding: 0; background: var(--paper); color: var(--ink); max-width: min(94vw, 760px); max-height: 96svh; border-radius: 6px; }
+.wr #wrDlg::backdrop { background: rgba(24, 32, 99, .82); }
+.wr .wr-dlg-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: var(--paper); font-family: var(--display); font-weight: 650; font-stretch: 92%; }
+.wr .wr-dlg-bar div { display: flex; gap: 6px; }
+.wr .wr-dlg-bar button { font: inherit; color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.wr .wr-dlg-bar button:hover { border-color: var(--ink); }
+.wr #wrDlgImg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  .wr .wr-head { grid-template-columns: 1fr; }
+  .wr .wr-thumbs { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 560px) {
+  .wr .wr-facts { grid-template-columns: 1fr 1fr; }
+  .wr .wr-zoom { width: 100%; margin: 4px 0 0; }
+  .wr .wr-hint { font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wr .wr-sheet, .wr .wr-book { transition: none; } }
+.wr #book, .wr #pages, .wr #story { scroll-margin-top: 64px; }
