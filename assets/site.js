@@ -122,6 +122,7 @@
     "mp.14k": "Poster, môn GDES 1315",
     "mp.15k": "Poster",
     "mp.16k": "Ghép ảnh, môn DES 2101",
+    "mp.17k": "Sách ảnh lật trang, môn GDES 1315",
     "more.behance": "Xem tất cả trên Behance",
     "more.1": "Nguồn gốc vật lý của chữ Hán và chữ La Mã",
     "more.1k": "Website nghiên cứu và typography, 2026",
