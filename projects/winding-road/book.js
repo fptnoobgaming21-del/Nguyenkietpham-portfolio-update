@@ -7,7 +7,7 @@
   const sheets = [];
   let pos = 0, busy = false;
 
-  const label = p => p === 0 ? 'Front cover' : p === S ? 'Back cover' : `Pages ${2 * p}–${2 * p + 1}`;
+  const label = p => p === 0 ? 'Cover' : p === S ? `Page ${N}` : `Pages ${2 * p}–${2 * p + 1}`;
   for (let i = 0; i < S; i++) {
     const leaf = document.createElement('div'); leaf.className = 'wr-sheet';
     for (let k = 0; k < 2; k++) {
@@ -82,7 +82,7 @@
   for (let i = 0; i < N; i++) {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.setAttribute('aria-label', `Open page ${i + 1}`);
-    b.innerHTML = `<img src="pages/t${String(i + 1).padStart(2, '0')}.webp" width="340" height="440" alt="" loading="lazy"><span>${i === 0 ? 'Cover' : i === N - 1 ? 'Back' : 'p. ' + (i + 1)}</span>`;
+    b.innerHTML = `<img src="pages/t${String(i + 1).padStart(2, '0')}.webp" width="340" height="440" alt="" loading="lazy"><span>${i === 0 ? 'Cover' : 'p. ' + (i + 1)}</span>`;
     b.onclick = () => open(i);
     li.append(b); list.append(li);
   }
