@@ -63,3 +63,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .wr .wr-sheet, .wr .wr-book { transition: none; } }
 .wr #book, .wr #pages, .wr #story { scroll-margin-top: 64px; }
+/* keep descenders (p, g) clear of the next line */
+.wr h1 { line-height: 1.02; }
+.wr h2 { line-height: 1.04; }

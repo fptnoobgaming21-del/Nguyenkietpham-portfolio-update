@@ -35,7 +35,7 @@
 .gp .gp-lockups figure { margin: 0; }
 .gp .gp-lockups img { padding: 18%; border-radius: 4px; aspect-ratio: 1; object-fit: contain; }
 .gp .gp-on-dark img { background: var(--gp-ink); }
-.gp .gp-on-red img { background: var(--gp-red); }
+.gp .gp-on-cream img { background: var(--gp-cream); }
 .gp .gp-on-blue img { background: var(--gp-blue); }
 
 .gp .gp-grid.is-wide { grid-template-columns: 1fr; }
@@ -80,7 +80,8 @@
 .gp .gp-merch-grid span { display: block; font-size: 0.95rem; color: var(--soft); margin-top: 6px; }
 .gp .gp-led { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
 .gp .gp-led video { width: 100%; border-radius: 4px; background: #111; aspect-ratio: 16 / 9; }
-.gp .gp-led .stage-tabs { margin-top: 16px; }
+.gp .gp-led .stage-tabs { margin-top: 16px; gap: 6px; }
+.gp .gp-led .stage-tabs button { padding: 7px 12px; font-size: .9rem; }
 
 /* ── Website ── */
 .gp .gp-weblink { margin-top: 8px; }
@@ -120,3 +121,6 @@
 @keyframes gpPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 79, 167, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(255, 79, 167, 0); } }
 @media (prefers-reduced-motion: reduce) { .gp .gp-dot { animation: none; } .gp .gp-arrow { transition: none; } }
 .gp .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* keep descenders (g, p, y) clear of the next line */
+.gp h1 { line-height: 1.02; }
+.gp h2 { line-height: 1.04; }
