@@ -1,0 +1,51 @@
+/* Research overview page. Same paper and riso inks as the portfolio; text-first, built for skimming by faculty. Scoped to body.rs. */
+.rs .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rs h1 { line-height: 1; text-wrap: balance; }
+.rs h2 { line-height: 1.04; }
+.rs .rs-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(40px, 5vw, 64px); }
+.rs .rs-intro .intro { max-width: 40ch; margin-bottom: 16px; }
+.rs .rs-intro p { max-width: 56ch; }
+.rs .rs-quick { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rs .rs-quick a { display: inline-block; font-family: var(--display); font-weight: 650; font-stretch: 92%; font-size: .95rem; text-decoration: none; color: var(--ink); border: 1.5px solid var(--rule); border-radius: 999px; padding: 8px 14px; }
+.rs .rs-quick a:hover { border-color: var(--ink); }
+.rs .rs-quick li:last-child a { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.rs .rs-band { background: var(--sheet); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: clamp(56px, 7vw, 96px) 0; scroll-margin-top: 64px; }
+.rs .rs-q { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+.rs .rs-q li { border-top: 2px solid var(--ink); padding-top: 16px; }
+.rs .rs-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pink); color: #fff; font-family: var(--display); font-weight: 800; margin-bottom: 12px; }
+.rs .rs-q h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.rs .rs-q p { font-size: 1rem; }
+.rs .rs-from { color: var(--soft); font-size: .92rem !important; }
+.rs .rs-note { color: var(--soft); max-width: 78ch; margin-top: 28px; font-size: 1rem; }
+
+.rs .rs-exp { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(40px, 5vw, 64px); scroll-margin-top: 64px; }
+.rs .rs-lede { max-width: 64ch; color: var(--soft); }
+.rs .rs-entry { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr); gap: clamp(20px, 3vw, 40px); padding: clamp(24px, 3vw, 36px) 0; border-top: 1px solid var(--rule); align-items: start; }
+.rs .rs-entry:first-of-type { border-top: 2px solid var(--ink); margin-top: 24px; }
+.rs .rs-thumb { display: block; border-radius: 4px; overflow: hidden; background: var(--sheet); }
+.rs .rs-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .25s ease; }
+.rs .rs-thumb:hover img { transform: scale(1.03); }
+.rs .rs-meta { font-family: var(--display); font-weight: 650; font-stretch: 92%; font-size: .9rem; color: var(--blue); margin: 0 0 6px; }
+.rs .rs-entry h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 12px; }
+.rs .rs-entry h3 a { text-decoration: none; }
+.rs .rs-entry h3 a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+.rs .rs-dl { margin: 0; }
+.rs .rs-dl > div { display: grid; grid-template-columns: 7rem 1fr; gap: 14px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.rs .rs-dl dt { font-family: var(--display); font-weight: 700; font-stretch: 88%; font-size: .92rem; color: var(--soft); }
+.rs .rs-dl dd { margin: 0; font-size: 1rem; }
+
+.rs .rs-table-wrap { overflow-x: auto; margin-top: 24px; }
+.rs .rs-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .98rem; }
+.rs .rs-table th, .rs .rs-table td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: center; }
+.rs .rs-table thead th { font-family: var(--display); font-weight: 700; font-stretch: 88%; font-size: .9rem; color: var(--soft); border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.rs .rs-table th[scope="row"], .rs .rs-table thead th:first-child { text-align: left; font-family: var(--display); font-weight: 650; font-stretch: 92%; color: var(--ink); }
+.rs .rs-table .dot { color: var(--blue); font-size: 1.1rem; }
+.rs #writing, .rs #teaching { scroll-margin-top: 64px; }
+
+@media (max-width: 900px) {
+  .rs .rs-head, .rs .rs-entry { grid-template-columns: 1fr; }
+  .rs .rs-q { grid-template-columns: 1fr; }
+  .rs .rs-thumb { max-width: 420px; }
+}
+@media (max-width: 520px) { .rs .rs-dl > div { grid-template-columns: 1fr; gap: 2px; } }
