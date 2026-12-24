@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Every published news story written by Nguyen Kiet Pham for the University of Minnesota Department of Psychology, with data."><title>Writing data, Nguyen Kiet Pham</title><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/case.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Every published news story written by Nguyen Kiet Pham for the University of Minnesota Department of Psychology, with data."><title>Writing data, Nguyen Kiet Pham</title><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/holiday.css"><link rel="stylesheet" href="../../assets/case.css">
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px);margin-block:clamp(32px,5vw,64px)}
 .stats div{border-top:3px solid var(--ink);padding-top:12px}
@@ -89,4 +90,5 @@ count.textContent=match.length===0?'No stories match':'Showing '+(start+1)+'\u20
 pager.innerHTML='';if(pages>1){pager.appendChild(mk('\u2039','Previous page',page-1,{disabled:page===1}));for(var i=1;i<=pages;i++)pager.appendChild(mk(String(i),'Page '+i,i,{current:i===page}));pager.appendChild(mk('\u203a','Next page',page+1,{disabled:page===pages}));}}
 btns.forEach(function(b){b.addEventListener('click',function(){f=b.getAttribute('data-f');page=1;btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});render();});});
 q.addEventListener('input',function(){page=1;render();});render();})();
-</script></body></html>
+</script>  <script src="../../assets/holiday.js" defer></script>
+</body></html>
