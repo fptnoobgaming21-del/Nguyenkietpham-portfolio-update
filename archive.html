@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://fptnoobgaming21-del.github.io/Nguyenkietpham-portfolio-update/" />
   <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/holiday.css">
 </head>
 <body class="case">
   <a class="skip" href="#main">Skip to content</a>
@@ -114,5 +115,6 @@
   document.querySelectorAll(".archive button").forEach(function(b){b.addEventListener("click",function(){var t=b.querySelector("img");im.src=b.getAttribute("data-full");im.alt=t.alt;cap.textContent=b.querySelector("span").textContent;last=b;if(typeof v.showModal==="function")v.showModal();else window.open(b.getAttribute("data-full"),"_blank");});});
   v.addEventListener("click",function(e){if(e.target===v)v.close();});v.addEventListener("close",function(){if(last)last.focus();});})();
   </script>
+  <script src="assets/holiday.js" defer></script>
 </body>
 </html>
