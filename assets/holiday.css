@@ -40,3 +40,5 @@
   .hol-banner { font-size: 0.82rem; padding: 6px 12px; gap: 6px 10px; }
   .hol-banner span[aria-hidden] { display: none; }
 }
+/* hero name: white letters with a pine outline over the red plate */
+.ink-blue { position: relative; z-index: 1; color: #fff; mix-blend-mode: normal; -webkit-text-stroke: 4px var(--blue); paint-order: stroke fill; }
